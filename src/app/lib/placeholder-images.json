@@ -1,0 +1,10 @@
+{
+  "placeholderImages": [
+    {
+      "id": "sabf-logo",
+      "description": "SABF Chemicals Branding Logo",
+      "imageUrl": "https://picsum.photos/seed/sabf-chem-1/200/200",
+      "imageHint": "company logo"
+    }
+  ]
+}

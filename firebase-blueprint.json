@@ -1,0 +1,165 @@
+{
+  "entities": {
+    "Sale": {
+      "title": "Sale",
+      "description": "A record of a product sale to a customer.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "customerName": { "type": "string" },
+        "productName": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "poNumber": { "type": "string" },
+        "quantity": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "salePricePerUnit": { "type": "number" },
+        "isNonGst": { "type": "boolean" },
+        "profitExclGST": { "type": "number" },
+        "profitInclGST": { "type": "number" },
+        "grossMargin": { "type": "number" },
+        "netMargin": { "type": "number" },
+        "isPaid": { "type": "boolean" },
+        "paidDate": { "type": "string", "format": "date" },
+        "dmNumber": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "customerName", "productName", "quantity", "costPerUnit", "salePricePerUnit", "userId"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "A record of a product purchase from a vendor.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "vendorName": { "type": "string" },
+        "productName": { "type": "string" },
+        "dcNumber": { "type": "string" },
+        "quantity": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "isNonGst": { "type": "boolean" },
+        "totalCostExclGST": { "type": "number" },
+        "totalCostInclGST": { "type": "number" },
+        "isPaid": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "vendorName", "productName", "quantity", "costPerUnit", "userId"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "A record of a business expense.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "description": { "type": "string" },
+        "amount": { "type": "number" },
+        "bank": { "type": "string" },
+        "isLoan": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "description", "amount", "bank", "userId"]
+    },
+    "Asset": {
+      "title": "Asset",
+      "description": "A record of a business asset.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "type": { "type": "string" },
+        "bank": { "type": "string" },
+        "amount": { "type": "number" },
+        "isRedeemed": { "type": "boolean" },
+        "redeemedAmount": { "type": "number" },
+        "redeemedDate": { "type": "string", "format": "date" },
+        "gainLoss": { "type": "number" },
+        "isProfit": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "type", "bank", "amount", "userId"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "A record of an item in inventory.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "costPerUnit": { "type": "number" }
+      },
+      "required": ["date", "productName", "quantity", "costPerUnit"]
+    },
+    "SupplierPayment": {
+      "title": "SupplierPayment",
+      "description": "A record of a payment made to a supplier.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "vendorName": { "type": "string" },
+        "amount": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "vendorName", "amount", "userId"]
+    },
+    "Indenting": {
+      "title": "Indenting",
+      "description": "A record of an indenting sale.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "invoiceNumber": { "type": "string" },
+        "piNumber": { "type": "string" },
+        "vendorName": { "type": "string" },
+        "customerName": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "costPerUnit": { "type": "number" },
+        "salePricePerUnit": { "type": "number" },
+        "commissionPerUnit": { "type": "number" },
+        "isPaid": { "type": "boolean" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "invoiceNumber", "piNumber", "vendorName", "customerName", "productName", "quantity", "costPerUnit", "salePricePerUnit", "commissionPerUnit", "userId"]
+    },
+    "IndentingPayment": {
+      "title": "IndentingPayment",
+      "description": "A record of a commission payment received from a vendor.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "vendorName": { "type": "string" },
+        "amount": { "type": "number" },
+        "userId": { "type": "string" }
+      },
+      "required": ["date", "vendorName", "amount", "userId"]
+    },
+    "UserConfig": {
+      "title": "UserConfig",
+      "description": "User-specific configuration like custom vendors or products.",
+      "type": "object",
+      "properties": {
+        "vendors": { "type": "array", "items": { "type": "string" } },
+        "products": { "type": "array", "items": { "type": "string" } },
+        "customers": { 
+          "type": "array", 
+          "items": { 
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}/sales": { "schema": "Sale", "description": "User's sales records" },
+    "/users/{userId}/purchases": { "schema": "Purchase", "description": "User's purchase records" },
+    "/users/{userId}/expenses": { "schema": "Expense", "description": "User's expense records" },
+    "/users/{userId}/assets": { "schema": "Asset", "description": "User's asset records" },
+    "/users/{userId}/inventory": { "schema": "InventoryItem", "description": "User's inventory records" },
+    "/users/{userId}/supplierPayments": { "schema": "SupplierPayment", "description": "User's supplier payment records" },
+    "/users/{userId}/indenting": { "schema": "Indenting", "description": "User's indenting records" },
+    "/users/{userId}/indentingPayments": { "schema": "IndentingPayment", "description": "User's indenting payment records" },
+    "/users/{userId}/config": { "schema": "UserConfig", "description": "User's custom configuration" }
+  }
+}
